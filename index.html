@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salmo Majnun – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #f9f8ff; color: #1a1a2e; min-height: 100vh; }
+  .hero { background: #4a2c82; color: #fff; padding: 3.5rem 2.5rem 2.5rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,0.07); }
+  .hero::after { content: ''; position: absolute; bottom: -40px; left: 40px; width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .hero-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 0.5rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.4rem; }
+  .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.75); font-weight: 300; margin-bottom: 1.5rem; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.9); font-size: 12px; padding: 4px 12px; border-radius: 20px; }
+  .content { max-width: 860px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .section { margin-bottom: 2.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #4a2c82; margin-bottom: 1.2rem; padding-bottom: 0.5rem; border-bottom: 2px solid #d4c5f0; }
+  .about-box { background: #fff; border: 1px solid #d4c5f0; border-radius: 12px; padding: 1.5rem; font-size: 15px; line-height: 1.75; color: #3a3a5c; font-style: italic; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid #d4c5f0; border-radius: 12px; padding: 1.25rem; }
+  .card-icon { font-size: 1.5rem; margin-bottom: 8px; }
+  .card h3 { font-size: 14px; font-weight: 500; color: #1a1a2e; margin-bottom: 4px; }
+  .card p { font-size: 13px; color: #5a5a7a; line-height: 1.55; }
+  .card .date { font-size: 11px; color: #7a5cb0; letter-spacing: 0.05em; margin-top: 8px; font-weight: 500; }
+  .vol-card { background: #fff; border: 1px solid #d4c5f0; border-left: 4px solid #4a2c82; border-radius: 0 12px 12px 0; padding: 1.2rem 1.4rem; margin-bottom: 12px; }
+  .vol-card h3 { font-size: 14px; font-weight: 500; color: #1a1a2e; margin-bottom: 3px; }
+  .vol-card .role { font-size: 12px; color: #4a2c82; font-weight: 500; margin-bottom: 8px; }
+  .vol-card ul { padding-left: 1rem; }
+  .vol-card ul li { font-size: 13px; color: #3a3a5c; line-height: 1.6; margin-bottom: 4px; }
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .award-pill { background: #f3eeff; border: 1px solid #d4c5f0; border-radius: 8px; padding: 0.75rem 1rem; font-size: 13px; color: #2e1a5e; display: flex; align-items: flex-start; gap: 8px; }
+  .dot-gold { width: 8px; height: 8px; border-radius: 50%; background: #c49a3c; flex-shrink: 0; margin-top: 4px; }
+  .dot-silver { width: 8px; height: 8px; border-radius: 50%; background: #888; flex-shrink: 0; margin-top: 4px; }
+  .dot-bronze { width: 8px; height: 8px; border-radius: 50%; background: #c47a3c; flex-shrink: 0; margin-top: 4px; }
+  .skills-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-chip { background: #4a2c82; color: #fff; font-size: 13px; padding: 6px 16px; border-radius: 20px; }
+  .langs-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lang-item { background: #fff; border: 1px solid #d4c5f0; border-radius: 8px; padding: 8px 20px; font-size: 13px; color: #2e1a5e; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .lang-name { font-weight: 500; font-size: 14px; color: #1a1a2e; }
+  .lang-level { font-size: 11px; color: #7a5cb0; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact-item { background: #fff; border: 1px solid #d4c5f0; border-radius: 8px; padding: 10px 16px; font-size: 13px; color: #2e1a5e; display: flex; align-items: center; gap: 8px; }
+  footer { text-align: center; padding: 1.5rem; font-size: 12px; color: #aaa; border-top: 1px solid #e0d8f5; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-label">Portfolio · UYLS Indonesia 2026 Applicant</p>
+  <h1>Salmo<br>Majnun</h1>
+  <p class="hero-sub">Sociology Student · American University of Central Asia · GPA 3.8/4.0</p>
+  <div class="hero-tags">
+    <span class="tag">🇹🇯 Tajikistan</span>
+    <span class="tag">Climate Action</span>
+    <span class="tag">Youth Leadership</span>
+    <span class="tag">Civic Engagement</span>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section">
+    <div class="section-title">About Me</div>
+    <div class="about-box">
+      I am a first-year Sociology student at the American University of Central Asia with a strong passion for international business, economics, and social development. As an experienced volunteer and communicator, I bring a proven record of academic excellence and civic engagement — and a genuine drive to create positive change on a global scale.
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Education</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>American University of Central Asia (AUCA)</h3>
+        <p>Bachelor of Sociology · GPA: 3.8 / 4.0</p>
+        <div class="date">2025 – Present · Bishkek, Kyrgyzstan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Volunteer Experience</div>
+    <div class="vol-card">
+      <h3>Office of Civil Freedoms</h3>
+      <div class="role">Volunteer · 2024–2025</div>
+      <ul>
+        <li>Participated in legal awareness campaigns promoting citizens' rights and responsibilities</li>
+        <li>Organised community clean-up activities held twice weekly to improve the urban environment</li>
+        <li>Contributed to educational initiatives focusing on civic engagement and social responsibility</li>
+        <li>Developed teamwork, active citizenship, and a strong commitment to community service</li>
+      </ul>
+    </div>
+    <div class="vol-card">
+      <h3>High-Level International Conference on Glaciers' Preservation 2025</h3>
+      <div class="role">Volunteer & Interpreter · 2025</div>
+      <ul>
+        <li>Assisted journalists and international delegation members with translation</li>
+        <li>Engaged with critical global issues including climate change and glacier protection</li>
+        <li>Gained hands-on experience working in a formal international environment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Accomplishments & Awards</div>
+    <div class="awards-grid">
+      <div class="award-pill"><span class="dot-gold"></span>Scholarship of the Mayor of Dushanbe (2021)</div>
+      <div class="award-pill"><span class="dot-bronze"></span>3rd – International Olympiad in English (2021)</div>
+      <div class="award-pill"><span class="dot-gold"></span>1st – School & Regional Olympiad (2021)</div>
+      <div class="award-pill"><span class="dot-silver"></span>2nd – "The Best Essay" Competition</div>
+      <div class="award-pill"><span class="dot-bronze"></span>3rd – Republic Olympiad in English (2022)</div>
+      <div class="award-pill"><span class="dot-gold"></span>1st – City Competition in Three Languages (2023)</div>
+      <div class="award-pill"><span class="dot-gold"></span>1st – School & Regional Olympiad (2024)</div>
+      <div class="award-pill"><span class="dot-silver"></span>2nd – Hackathon on Computer Basics (2024)</div>
+      <div class="award-pill"><span class="dot-gold"></span>1st – School Olympiad (2024)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Skills</div>
+    <div class="skills-row">
+      <span class="skill-chip">Leadership</span>
+      <span class="skill-chip">Public Speaking</span>
+      <span class="skill-chip">Research & Analysis</span>
+      <span class="skill-chip">Teamwork & Communication</span>
+      <span class="skill-chip">Decision Making</span>
+      <span class="skill-chip">Creativity</span>
+      <span class="skill-chip">Adaptability</span>
+      <span class="skill-chip">Fast Learner</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Languages</div>
+    <div class="langs-row">
+      <div class="lang-item"><span class="lang-name">Tajik</span><span class="lang-level">Native</span></div>
+      <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+      <div class="lang-item"><span class="lang-name">Russian</span><span class="lang-level">Fluent</span></div>
+      <div class="lang-item"><span class="lang-name">Spanish</span><span class="lang-level">Basic</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Contact</div>
+    <div class="contact-row">
+      <div class="contact-item">✉️ salmoi.shams07@gmail.com</div>
+      <div class="contact-item">📞 +996 508 781 777</div>
+      <div class="contact-item">📍 Dushanbe, Tajikistan</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Salmo Majnun · Portfolio 2026 · Built for UYLS Indonesia Application</footer>
+
+</body>
+</html>
